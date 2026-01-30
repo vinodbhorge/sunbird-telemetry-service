@@ -19,10 +19,11 @@
     "kafkajs": "^2.2.4",
     "lodash": "^4.17.21",
     "morgan": "~1.10.0",
+    "qs": "^6.11.0",
     "request": "^2.88.2",
     "form-data": "2.5.5",
     "send": "0.19.0",
-    "tough-cookie": "4.1.4",
+    "tough-cookie": "^5.0.0",
     "uuid": "~9.0.1",
     "winston": "~3.11.0",
     "winston-cassandra": "~0.4.0",
@@ -39,6 +40,8 @@
     "sinon": "^6.1.5"
   },
   "overrides": {
-    "form-data": "2.5.5"
+    "form-data": "2.5.5",
+    "tough-cookie": "^5.0.0",
+    "qs": "^6.11.0"
   }
 }
