@@ -17,7 +17,7 @@
     "express-cluster": "0.0.5",
     "http-errors": "~2.0.0",
     "kafkajs": "^2.2.4",
-    "lodash": "^4.17.21",
+    "lodash": "^4.17.23",
     "morgan": "~1.10.0",
     "qs": "^6.11.0",
     "request": "^2.88.2",
@@ -42,6 +42,7 @@
   "overrides": {
     "form-data": "2.5.5",
     "tough-cookie": "^5.0.0",
-    "qs": "^6.11.0"
+    "qs": "^6.11.0",
+    "lodash": "^4.17.23"
   }
 }
