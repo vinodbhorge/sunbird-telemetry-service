@@ -17,7 +17,7 @@ const createAppServer = () => {
       res.header('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
     }
     if (req.method === 'OPTIONS') {
-      return res.status(200).end();
+      return res.header('Strict-Transport-Security', 'max-age=31536000; includeSubDomains').status(200).end();
     }
     next();
   });
