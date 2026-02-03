@@ -1,0 +1,15 @@
+{
+    "keep": {
+        "days": false,
+        "amount": 100
+    },
+    "auditLog": ".ddcf347522ed2f5945416531e95f9b5707b8037d-audit.json",
+    "files": [
+        {
+            "date": 1770104789366,
+            "name": "telemetry-2026-02-03.log",
+            "hash": "c51d3058638576923ed8f47516dfecd25ae731d30f597e93eb380080a7e45051"
+        }
+    ],
+    "hashType": "sha256"
+}

@@ -10,9 +10,9 @@ const express = require('express'),
 const createAppServer = () => {
   const app = express();
   app.use((req, res, next) => {
-    res.header('Access-Control-Allow-Origin', '*');
+    res.header('Access-Control-Allow-Origin', envVariables.allowedOrigins);
     res.header('Access-Control-Allow-Methods', 'GET,PUT,POST,PATCH,DELETE,OPTIONS');
-    res.header('Access-Control-Allow-Headers', 'Content-Type, Authorization,' + 'cid, user-id, x-auth, Cache-Control, X-Requested-With, datatype, *');
+    res.header('Access-Control-Allow-Headers', 'Content-Type, Authorization, cid, user-id, x-auth, Cache-Control, X-Requested-With, datatype');
     res.header('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
     if (req.method === 'OPTIONS') {
       return res.status(200).end();
