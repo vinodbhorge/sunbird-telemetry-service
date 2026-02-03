@@ -14,8 +14,10 @@ const createAppServer = () => {
     res.header('Access-Control-Allow-Methods', 'GET,PUT,POST,PATCH,DELETE,OPTIONS');
     res.header('Access-Control-Allow-Headers', 'Content-Type, Authorization,' + 'cid, user-id, x-auth, Cache-Control, X-Requested-With, datatype, *');
     res.header('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
-    if (req.method === 'OPTIONS') res.sendStatus(200);
-    else next();
+    if (req.method === 'OPTIONS') {
+      return res.status(200).end();
+    }
+    next();
   });
   app.use(bodyParser.json({ limit: '5mb' }));
   app.use(logger('dev'));
