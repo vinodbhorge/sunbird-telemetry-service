@@ -28,7 +28,10 @@ class TelemetryService {
         // Store locally and proxy to the specified URL. If the proxy fails ignore the error as the local storage is successful. Do a sync later
         const options = this.getProxyRequestObj(req, data);
         request.post(options, (err, data) => {
-          if (err) console.error('Proxy failed');
+          if (err) {
+            // Log error internally for monitoring (without exposing to client)
+            console.error('Telemetry proxy error:', err);
+          }
           else console.log('Proxy successful');
         });
         this.dispatcher.dispatch(message.mid, data, this.getRequestCallBack(req, res));
@@ -58,7 +61,8 @@ class TelemetryService {
   getRequestCallBack(req, res) {
     return (err, data) => {
       if (err) {
-        console.log('error');
+        // Log error internally for monitoring (without exposing to client)
+        console.error('Telemetry dispatch error:', err);
         this.sendError(res, { id: 'api.telemetry', params: { err: 'Request failed' } });
       }
       else {
