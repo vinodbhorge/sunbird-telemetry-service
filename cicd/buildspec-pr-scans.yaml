@@ -87,6 +87,7 @@ phases:
         else
           echo "...........* SKIPPING BLACKDUCK SCAN *..........."
         fi
+      - zip -r telemetry-service.zip src/
       - IMAGE_TAG=$PR_NUMBER
       - export IMAGE_TAG
       - echo "Building the Docker image...$REPO_NAME:$IMAGE_TAG"
