@@ -40,6 +40,7 @@
     "sinon": "^21.0.1"
   },
   "overrides": {
+    "form-data": "^4.0.4",
     "tough-cookie": "^5.0.0",
     "lodash": "^4.17.23",
     "minimist": "^1.2.8",
