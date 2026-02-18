@@ -10,7 +10,7 @@ WORKDIR /home/sunbird/telemetry/src
 RUN npm prune --omit=dev
 
 FROM node:24.13.1-slim
-RUN cd /usr/local/lib/node_modules/npm && npm install tar@7.5.8 @isaacs/brace-expansion@5.0.1 && npm cache clean --force
+RUN npm install -g npm@11.10.0 && npm cache clean --force
 RUN useradd -rm -d /home/sunbird -s /bin/bash -g root -G sudo -u 1001 sunbird
 RUN apt-get update \
  && apt-get install -y curl ca-certificates openssl libsnappy-dev \
