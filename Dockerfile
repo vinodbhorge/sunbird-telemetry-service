@@ -6,7 +6,6 @@ RUN apt-get update \
 WORKDIR /tmp/telemetry
 COPY ./telemetry-service.zip /tmp/telemetry/
 RUN unzip /tmp/telemetry/telemetry-service.zip
-WORKDIR /tmp/telemetry/telemetry/
 
 FROM node:22.22-slim
 RUN useradd -rm -d /home/sunbird -s /bin/bash -g root -G sudo -u 1001 sunbird
@@ -18,4 +17,4 @@ USER sunbird
 RUN mkdir -p /home/sunbird/telemetry
 WORKDIR /home/sunbird/telemetry/telemetry
 COPY --from=build /tmp/telemetry/telemetry/ /home/sunbird/telemetry/telemetry/
-CMD ["node", "app.js", "&"]
+CMD ["node", "app.js"]

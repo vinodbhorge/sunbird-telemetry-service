@@ -12,8 +12,6 @@ RUN apt-get update && apt-get install -y \
 RUN mkdir -p /opt/telemetry
 ADD src /opt/telemetry/
 WORKDIR /opt/telemetry/
-RUN npm cache clean --force
-RUN npm install --production --no-optional
-RUN npm prune --production
+RUN npm ci --omit=dev
 WORKDIR /opt
 CMD ["zip", "-r", "telemetry-service.zip", "telemetry"]
