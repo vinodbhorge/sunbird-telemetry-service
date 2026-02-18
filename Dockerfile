@@ -6,6 +6,8 @@ RUN apt-get update \
 WORKDIR /home/sunbird/telemetry
 COPY ./telemetry-service.zip /home/sunbird/telemetry/
 RUN unzip /home/sunbird/telemetry/telemetry-service.zip -d /home/sunbird/telemetry/
+WORKDIR /home/sunbird/telemetry/src
+RUN npm prune --omit=dev
 
 FROM node:22.22-slim
 RUN useradd -rm -d /home/sunbird -s /bin/bash -g root -G sudo -u 1001 sunbird
@@ -15,6 +17,6 @@ RUN apt-get update \
  && rm -rf /var/lib/apt/lists/*
 USER sunbird
 RUN mkdir -p /home/sunbird/telemetry
-WORKDIR /home/sunbird/telemetry/telemetry
-COPY --from=build /home/sunbird/telemetry/telemetry/ /home/sunbird/telemetry/telemetry/
+WORKDIR /home/sunbird/telemetry/src
+COPY --from=build /home/sunbird/telemetry/src/ /home/sunbird/telemetry/src/
 CMD ["node", "app.js"]
