@@ -1,13 +1,27 @@
-FROM node:22.15-slim
-RUN useradd -rm -d /home/sunbird -s /bin/bash -g root -G sudo -u 1001 sunbird
+FROM node:24.13.1-slim AS build
 RUN apt-get update \
  && apt-get install -y unzip curl ca-certificates openssl libsnappy-dev \
+ && apt-get upgrade -y \
+ && rm -rf /var/lib/apt/lists/*
+WORKDIR /home/sunbird/telemetry
+COPY ./telemetry-service.zip /home/sunbird/telemetry/
+RUN unzip /home/sunbird/telemetry/telemetry-service.zip -d /home/sunbird/telemetry/
+WORKDIR /home/sunbird/telemetry/src
+RUN npm prune --omit=dev
+
+FROM node:24.13.1-slim
+RUN npm install -g npm@11.10.0 \
+ && npm pack tar@7.5.8 \
+ && tar -xzf tar-7.5.8.tgz -C /usr/local/lib/node_modules/npm/node_modules/tar --strip-components=1 \
+ && rm tar-7.5.8.tgz \
+ && npm cache clean --force
+RUN useradd -rm -d /home/sunbird -s /bin/bash -g root -G sudo -u 1001 sunbird
+RUN apt-get update \
+ && apt-get install -y curl ca-certificates openssl libsnappy-dev \
+ && apt-get upgrade -y \
  && rm -rf /var/lib/apt/lists/*
 USER sunbird
 RUN mkdir -p /home/sunbird/telemetry
-WORKDIR /home/sunbird/telemetry
-COPY ./telemetry-service.zip /home/sunbird/telemetry/
-RUN unzip /home/sunbird/telemetry/telemetry-service.zip
-RUN ls -all /home/sunbird/telemetry
-WORKDIR /home/sunbird/telemetry/telemetry/
-CMD ["node", "app.js", "&"]
+WORKDIR /home/sunbird/telemetry/src
+COPY --from=build /home/sunbird/telemetry/src/ /home/sunbird/telemetry/src/
+CMD ["node", "app.js"]
