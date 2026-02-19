@@ -39,12 +39,15 @@ jobs:
           fi
           echo "IMAGE_TAG=$IMAGE_TAG" >> $GITHUB_OUTPUT
 
-      - name: Build ZIP file with Dockerfile.Build
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Install dependencies and create ZIP
         run: |
-          docker build -t telemetry-build -f Dockerfile.Build .
-          docker run --name telemetry-builder telemetry-build
-          docker cp telemetry-builder:/opt/telemetry-service.zip ./
-          docker rm telemetry-builder
+          cd src && npm install && cd ..
+          zip -r telemetry-service.zip src/
 
       - name: Build docker image and push
         uses: docker/build-push-action@v5
