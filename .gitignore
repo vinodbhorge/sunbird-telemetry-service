@@ -8,3 +8,4 @@ mochawesome-report
 .DS_Store
 .idea
 *-audit.json
+telemetry-service.zip
