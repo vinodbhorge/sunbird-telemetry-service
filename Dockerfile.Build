@@ -9,9 +9,9 @@ RUN apt-get update && apt-get install -y \
     zip \
  && apt-get upgrade -y \
  && rm -rf /var/lib/apt/lists/*
-RUN mkdir -p /opt/src
-ADD src /opt/src/
-WORKDIR /opt/src/
+RUN mkdir -p /opt/telemetry
+ADD src /opt/telemetry/
+WORKDIR /opt/telemetry/
 RUN npm ci --omit=dev
 WORKDIR /opt
-CMD ["zip", "-r", "telemetry-service.zip", "src"]
+CMD ["zip", "-r", "telemetry-service.zip", "telemetry"]
