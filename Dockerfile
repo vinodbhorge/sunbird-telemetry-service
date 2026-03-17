@@ -12,12 +12,12 @@ RUN npm prune --omit=dev
 FROM public.ecr.aws/docker/library/node:24.13.1-slim
 RUN npm install -g npm@11.10.0 \
  && npm pack tar@7.5.11 \
+ && npm pack minimatch@10.2.1 \
+ && npm cache clean --force \
  && tar -xzf tar-7.5.11.tgz -C /usr/local/lib/node_modules/npm/node_modules/tar --strip-components=1 \
  && rm tar-7.5.11.tgz \
- && npm pack minimatch@10.2.1 \
  && tar -xzf minimatch-10.2.1.tgz -C /usr/local/lib/node_modules/npm/node_modules/minimatch --strip-components=1 \
- && rm minimatch-10.2.1.tgz \
- && npm cache clean --force
+ && rm minimatch-10.2.1.tgz
 RUN useradd -rm -d /home/sunbird -s /bin/bash -g root -G sudo -u 1001 sunbird
 RUN apt-get update \
  && apt-get install -y curl ca-certificates openssl libsnappy-dev \
