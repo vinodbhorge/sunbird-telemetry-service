@@ -4,8 +4,8 @@
   "main": "app.js",
   "author": "sunbird",
   "scripts": {
-    "test": "nyc --reporter=html --reporter=text --reporter=lcov mocha 'test/**/*.js' --reporter mochawesome --exit",
-    "test-with-coverage": "nyc --reporter=html --reporter=text --reporter=lcov mocha 'test/**/*.js' --reporter mochawesome --exit",
+    "test": "nyc --reporter=html --reporter=text --reporter=lcov mocha test/**/*.js --reporter mochawesome --exit",
+    "test-with-coverage": "nyc --reporter=html --reporter=text --reporter=lcov mocha test/**/*.js --reporter mochawesome --exit",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix"
   },
@@ -33,7 +33,7 @@
     "chai": "^4.5.0",
     "chai-http": "^4.4.0",
     "eslint": "^9.26.0",
-    "mocha": "^10.8.2",
+    "mocha": "^11.1.0",
     "mochawesome": "^7.1.3",
     "nyc": "^17.1.0",
     "sinon": "^21.0.1"
@@ -44,9 +44,16 @@
     "lodash": "^4.17.23",
     "minimist": "^1.2.8",
     "brace-expansion": "^2.0.1",
-    "tar": "^7.5.8",
+    "tar": "^7.5.11",
     "ajv": "^8.18.0",
     "formidable": "^3.5.3",
+    "flatted": "^3.3.4",
+    "minimatch": "^8.0.6",
+    "diff": "^8.0.3",
+    "serialize-javascript": "^7.0.3",
+    "nyc": {
+      "glob": "^9.3.5"
+    },
     "request": {
       "qs": "^6.13.0"
     }

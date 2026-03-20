@@ -47,7 +47,9 @@ jobs:
       - name: Install dependencies and create ZIP
         run: |
           cd src && npm install && cd ..
-          zip -r telemetry-service.zip src/
+          cp -rp src telemetry
+          zip -r telemetry-service.zip telemetry
+          rm -rf telemetry
 
       - name: Build docker image and push
         uses: docker/build-push-action@v5

@@ -87,7 +87,9 @@ phases:
         else
           echo "...........* SKIPPING BLACKDUCK SCAN *..........."
         fi
-      - zip -r telemetry-service.zip src/
+      - cp -rp src telemetry
+      - zip -r telemetry-service.zip telemetry
+      - rm -rf telemetry
       - IMAGE_TAG=$PR_NUMBER
       - export IMAGE_TAG
       - echo "Building the Docker image...$REPO_NAME:$IMAGE_TAG"
@@ -103,4 +105,7 @@ phases:
   post_build:
     commands:
       - bash /tmp/lms-cicd-scripts/utility/script/pr-scans-results-comment.sh
+
+
+
 

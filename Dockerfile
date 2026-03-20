@@ -1,4 +1,4 @@
-FROM node:24.13.1-slim AS build
+FROM public.ecr.aws/docker/library/node:24.13.1-slim AS build
 RUN apt-get update \
  && apt-get install -y unzip curl ca-certificates openssl libsnappy-dev \
  && apt-get upgrade -y \
@@ -9,12 +9,15 @@ RUN unzip /home/sunbird/telemetry/telemetry-service.zip -d /home/sunbird/telemet
 WORKDIR /home/sunbird/telemetry/telemetry
 RUN npm prune --omit=dev
 
-FROM node:24.13.1-slim
+FROM public.ecr.aws/docker/library/node:24.13.1-slim
 RUN npm install -g npm@11.10.0 \
- && npm pack tar@7.5.8 \
- && tar -xzf tar-7.5.8.tgz -C /usr/local/lib/node_modules/npm/node_modules/tar --strip-components=1 \
- && rm tar-7.5.8.tgz \
- && npm cache clean --force
+ && npm pack tar@7.5.11 \
+ && npm pack minimatch@10.2.1 \
+ && npm cache clean --force \
+ && tar -xzf tar-7.5.11.tgz -C /usr/local/lib/node_modules/npm/node_modules/tar --strip-components=1 \
+ && rm tar-7.5.11.tgz \
+ && tar -xzf minimatch-10.2.1.tgz -C /usr/local/lib/node_modules/npm/node_modules/minimatch --strip-components=1 \
+ && rm minimatch-10.2.1.tgz
 RUN useradd -rm -d /home/sunbird -s /bin/bash -g root -G sudo -u 1001 sunbird
 RUN apt-get update \
  && apt-get install -y curl ca-certificates openssl libsnappy-dev \
