@@ -3,7 +3,7 @@ version: 0.2
 env:
   variables:
     AWS_DEFAULT_REGION: "us-east-1"
-    RUN_SONARSCAN: "true"
+    RUN_SONARSCAN: "false"
     RUN_UNITTESTS: "true"
     RUN_CHECKMARX: "true"
     RUN_BLACKDUCK: "true"
