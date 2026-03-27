@@ -19,7 +19,7 @@ RUN npm install -g npm@11.10.0 \
  && rm tar-7.5.11.tgz \
  && tar -xzf minimatch-10.2.1.tgz -C /usr/local/lib/node_modules/npm/node_modules/minimatch --strip-components=1 \
  && rm minimatch-10.2.1.tgz \
- && find /usr/local/lib/node_modules/npm -type d -name "picomatch" | xargs -I{} tar -xzf picomatch-4.0.4.tgz -C {} --strip-components=1 \
+ && tar -xzf picomatch-4.0.4.tgz -C /usr/local/lib/node_modules/npm/node_modules/tinyglobby/node_modules/picomatch --strip-components=1 \
  && rm picomatch-4.0.4.tgz
 RUN useradd -rm -d /home/sunbird -s /bin/bash -g root -G sudo -u 1001 sunbird
 RUN apt-get update \
